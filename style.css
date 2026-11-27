@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  color: #395443;
+  background: #18251c;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, 166.667vh);
+  width: min(100vw, 166.667dvh);
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background: #e0f7de;
+  container-type: inline-size;
+}
+
+#screen, #controls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#controls { pointer-events: none; }
+#controls button, #controls a { pointer-events: auto; }
+
+#camera {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+button, a { touch-action: manipulation; }
+button, a.game-button { -webkit-tap-highlight-color: transparent; }
+
+.game-button {
+  display: grid;
+  place-items: center;
+  padding: .35em .65em;
+  border: 2px solid #395443;
+  border-radius: .8em;
+  background: #fffff6;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.game-button:active { background: #fffbd8; }
+
+#start, #next, #swap, #finish, #reset, .photo-hit {
+  position: absolute;
+}
+
+#start  { left: 5.833%; top: 82.778%; width: 38.333%; height: 8.611%; font-size: 1.75cqw; }
+#next   { left: 6.25%; top: 81.25%; width: 37.5%; height: 10.417%; font-size: 2.08cqw; }
+#swap   { left: 6.25%; top: 78.472%; width: 37.5%; height: 11.528%; font-size: 2.08cqw; }
+#finish { left: 30.417%; top: 88.194%; width: 39.167%; height: 9.444%; font-size: 2.33cqw; }
+
+#reset {
+  left: 6%;
+  top: 91%;
+  width: 38%;
+  height: 7%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #5a7661;
+  font: inherit;
+  font-size: 1.55cqw;
+}
+
+.photo-hit {
+  top: 14.167%;
+  width: 49.667%;
+  height: 66.528%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+#photo3 { left: .167%; }
+#photo6 { left: 50.167%; }
+
+#zoom-controls {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  display: flex;
+  gap: .6em;
+  font-size: clamp(12px, 2cqw, 24px);
+}
+
+#gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 3%;
+  text-align: center;
+  background: #e0f7de;
+  font-size: clamp(12px, 2.3cqw, 26px);
+}
+
+#gate h1, #gate p { margin: .3em 0; }
+#status { max-width: 34em; overflow-wrap: anywhere; }

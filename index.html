@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>色をタッチしよう！</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage" aria-label="色をタッチするゲーム">
+    <video id="camera" autoplay muted playsinline aria-hidden="true"></video>
+    <canvas id="screen" width="1200" height="720" aria-hidden="true"></canvas>
+
+    <div id="controls">
+      <button id="start" class="game-button" hidden>
+        うまくできないときは ここをタップ
+      </button>
+      <button id="next" class="game-button" hidden>
+        タップして 次のゲームへ！
+      </button>
+      <button id="swap" class="game-button" hidden>
+        つぎのゲームを はじめる
+      </button>
+      <button id="finish" class="game-button" hidden>
+        せんせいに ほうこくする
+      </button>
+      <button id="reset" hidden>マーカーを とうろくしなおす</button>
+      <button id="photo3" class="photo-hit" aria-label="3問目の写真を拡大" hidden></button>
+      <button id="photo6" class="photo-hit" aria-label="6問目の写真を拡大" hidden></button>
+      <div id="zoom-controls" hidden>
+        <a id="save" class="game-button" download>写真を保存</a>
+        <button id="back" class="game-button">もどる</button>
+      </div>
+    </div>
+
+    <section id="gate">
+      <h1>色をタッチしよう！</h1>
+      <p>iPadを横向きにして、カメラをオンにしてね。</p>
+      <button id="enable" class="game-button">カメラをオンにする</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
